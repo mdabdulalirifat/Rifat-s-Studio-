@@ -144,8 +144,8 @@ function sty(c){for(const k in c.col)c.m[k].color.set(c.col[k]);pat(c);shape(c);
  if(hs=='cap'){c.hr.scale.set(.32,.41,.35);c.hr.rotation.x=-.35}else{c.hr.scale.set(.3,.385,.33);c.hr.rotation.x=-.45}
  c.gl.forEach(x=>x.visible=(c.ac=='glasses'||c.ac=='both')&&!f);c.bd2.forEach(x=>x.visible=(c.ac=='beard'||c.ac=='both')&&!f);
  c.A.forEach(a=>a.la.material=c.slv=='long'?c.m.shirt:c.m.skin);c.Lg.forEach(l=>l.ll.material=c.pnt=='long'?c.m.pants:c.m.skin);
- c.ts={x:c.tw*c.bd,y:c.th,z:c.td};c.tors.scale.set(c.ts.x,c.ts.y,c.ts.z);
- c.hd.scale.set(c.hs/c.ts.x,c.hs/c.ts.y,c.hs/c.ts.z);c.hd.position.y=1.3+(c.nl-1)*.12;c.nk.scale.set(c.nt,c.nl,c.nt);c.nk.position.y=1.25+(c.nl-1)*.06;
+ c.tsc={x:c.tw*c.bd,y:c.th,z:c.td};c.tors.scale.set(c.tsc.x,c.tsc.y,c.tsc.z);
+ c.hd.scale.set(c.hs/c.tsc.x,c.hs/c.tsc.y,c.hs/c.tsc.z);c.hd.position.y=1.3+(c.nl-1)*.12;c.nk.scale.set(c.nt,c.nl,c.nt);c.nk.position.y=1.25+(c.nl-1)*.06;
  c.A.forEach(a=>{a.a.scale.set(c.at,c.al,c.at);a.f.g.scale.setScalar(1.15*c.hnd/Math.max(c.at,c.al))});
  const st=c.sh;c.Lg.forEach((l,i)=>{l.h.scale.set(c.bd*c.lt,c.ll,c.lt);l.h.position.x=(i?1:-1)*.2*c.bd;l.ft.scale.set(c.fs/(c.bd*c.lt),c.fs/c.ll,c.fs/c.lt);
   l.sf.visible=st=='boot';l.lc.forEach(x=>x.visible=st!='formal');l.sl.material=st=='sneaker'?c.so:c.sod;l.tp.scale.set(st=='formal'?.07:.085,.055,st=='formal'?.16:.1)});
@@ -204,7 +204,7 @@ function anim(c,t,dt){
  c.body.position.y=p.by;LL.h.rotation.set(p.hL,0,-c.bow);RL.h.rotation.set(p.hR,0,c.bow);LL.k.rotation.x=p.kL;RL.k.rotation.x=p.kR;
  LA.a.rotation.set(p.sL,0,p.zL);RA.a.rotation.set(p.sR,0,p.zR);LA.e.rotation.x=p.eL;RA.e.rotation.set(p.eR,0,p.ez);
  LA.f.forEach(g=>g.rotation.x=-p.fL*1.4);RA.f.forEach(g=>g.rotation.x=-p.fR*1.4);
- c.tors.rotation.set(p.tx+c.hun,p.ty,p.tz+c.lean);c.tors.scale.set(c.ts.x,c.ts.y*(1+sn(u*1.8)*.012),c.ts.z);c.hd.rotation.set(p.hx,p.hy,p.hz+c.htl);
+ c.tors.rotation.set(p.tx+c.hun,p.ty,p.tz+c.lean);c.tors.scale.set(c.tsc.x,c.tsc.y*(1+sn(u*1.8)*.012),c.tsc.z);c.hd.rotation.set(p.hx,p.hy,p.hz+c.htl);
  c.ey.forEach(e=>e.scale.y=mx(.08,p.es));c.ir.forEach(r=>r.position.set(p.gx*.016,p.gy*.01,.04));
  c.bw.forEach((w,i)=>{w.rotation.z=(i?-1:1)*p.bz;w.position.y=.47+p.br});
  c.lp.scale.set(p.mw,mx(.001,ab(p.mk)),1);c.lp.rotation.z=p.mk>0?Math.PI:0;
