@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -69,15 +68,15 @@ const view={yaw:0,pit:.2,d:12,tx:0,ty:1.8,tz:0},fx={z:1,x:50,y:50,bl:0};
 function resize(){const s=$('stage'),w=s.clientWidth,h=s.clientHeight;if(w&&h){R.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix()}}
 new ResizeObserver(resize).observe($('stage'));
 function cam(){const v=view,c=Math.cos(v.pit);CAM.position.set(v.tx+Math.sin(v.yaw)*c*v.d,v.ty+Math.sin(v.pit)*v.d,v.tz+Math.cos(v.yaw)*c*v.d);CAM.lookAt(v.tx,v.ty,v.tz)}
-/* মানুষের মতো ক্যারেক্টার */
+/* 3D কার্টুন ক্যারেক্টার */
 function mk(o){o=o||{};const n=chars.length,c=Object.assign({name:NM[n%8],act:'stand',ry:0,s:1,talk:0,hair:'short',slv:'long',pnt:'long',on:false,ph:Math.random()*6,p:{}},o);
- c.col=Object.assign({shirt:CL[n%6],pants:'#2b3a67',shoe:'#222222',hair:'#2a1a10',skin:'#e0ac82'},o.col);
+ c.col=Object.assign({shirt:CL[n%6],pants:'#2b3a67',shoe:'#222222',hair:'#2a1a10',skin:'#f2bf94'},o.col);
  const m=c.m={};for(const k in c.col)m[k]=new THREE.MeshLambertMaterial({color:c.col[k],side:2});
- const B=x=>new THREE.MeshBasicMaterial({color:x}),wh=B(0xf5f5f5),dk=B(0x1a1210),ir=B(0x3b2a1e),lip=B(0xb5524f),mth=B(0x4a1018),tr=new THREE.MeshBasicMaterial({color:0x7fc8ff,transparent:true,opacity:.85});
+ const B=x=>new THREE.MeshBasicMaterial({color:x}),wh=B(0xf5f5f5),dk=B(0x1a1210),ir=B(0x3b2a1e),lip=B(0xb5524f),mth=B(0x4a1018),tr=new THREE.MeshBasicMaterial({color:0x7fc8ff,transparent:true,opacity:.85}),ck=new THREE.MeshBasicMaterial({color:0xff8a8a,transparent:true,opacity:.4});
  const G=(p,x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);p.add(g);return g};
  const X=(p,geo,mt,x,y,z,sx,sy,sz)=>{const r=new THREE.Mesh(geo,mt);r.position.set(x,y,z);if(sx)r.scale.set(sx,sy,sz);p.add(r);return r};
  const sp=(r,w,h)=>new THREE.SphereGeometry(r,w||14,h||10),cy=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,10),bx=(w,h,d)=>new THREE.BoxGeometry(w,h,d),lt=a=>new THREE.LatheGeometry(a.map(v=>new THREE.Vector2(v[0],v[1])),14);
- const hand=(p,s)=>{const g=G(p,0,-.5,0),f=[];X(g,bx(.1,.1,.035),m.skin,0,-.05,0);
+ const hand=(p,s)=>{const g=G(p,0,-.5,0),f=[];g.scale.setScalar(1.35);X(g,bx(.1,.1,.035),m.skin,0,-.05,0);
   [[-.036,.075],[-.012,.09],[.012,.085],[.036,.065]].forEach(([x,l])=>{const k=G(g,x,-.1,0);X(k,cy(.013,.011,l),m.skin,0,-l/2,0);f.push(k)});
   const t=G(g,-s*.055,-.04,.01);t.rotation.z=-s*.5;X(t,cy(.014,.011,.065),m.skin,0,-.032,0);f.push(t);return f};
  const g=c.g=new THREE.Group();g.userData.c=c;g.position.set(o.x||0,0,o.z||0);
@@ -86,26 +85,27 @@ function mk(o){o=o||{};const n=chars.length,c=Object.assign({name:NM[n%8],act:'s
  X(T,lt([[.1,1.22],[.2,1.15],[.36,1.08],[.4,.92],[.33,.65],[.3,.38],[.34,.1],[.3,-.02]]),m.shirt,0,0,0,1,1,.6);
  X(T,lt([[.33,.3],[.37,.1],[.31,-.03]]),m.pants,0,0,0,1,1,.63);
  X(T,sp(.15),m.shirt,-.46,.98,0);X(T,sp(.15),m.shirt,.46,.98,0);X(T,cy(.075,.085,.25),m.skin,0,1.25,0);
- const h=c.hd=G(T,0,1.3,0);
+ const h=c.hd=G(T,0,1.3,0);h.scale.setScalar(1.5);
  X(h,sp(1,16,12),m.skin,0,.33,0,.26,.33,.28);X(h,sp(1),m.skin,0,.12,.07,.17,.13,.17);
  X(h,sp(1),m.skin,-.256,.34,0,.04,.065,.025);X(h,sp(1),m.skin,.256,.34,0,.04,.065,.025);
  c.nz=[X(h,sp(1),m.skin,0,.34,.265,.03,.07,.03),X(h,sp(1),m.skin,0,.285,.278,.04,.035,.04)];
- c.hr=X(h,new THREE.SphereGeometry(1,16,10,0,6.2832,0,1.45),m.hair,0,.33,-.01,.285,.36,.31);
+ c.ck=[-1,1].map(s=>X(h,sp(1,8,6),ck,s*.17,.2,.185,.05,.035,.012));
+ c.hr=X(h,new THREE.SphereGeometry(1,16,10,0,6.2832,0,1.45),m.hair,0,.33,-.01,.3,.385,.33);
  c.hl=X(h,bx(.56,.8,.18),m.hair,0,0,-.2);c.br=X(h,bx(.4,.03,.3),m.hair,0,.5,.3);
- c.ir=[];c.ey=[-1,1].map(s=>{const e=G(h,s*.1,.37,.236);X(e,sp(1,10,8),wh,0,0,0,.05,.05,.05);const ig=G(e,0,0,.045);X(ig,sp(1,8,6),ir,0,0,0,.028,.028,.02);X(ig,sp(1,6,4),dk,0,0,.012,.014,.014,.01);c.ir.push(ig);return e});
- c.bw=[-1,1].map(s=>X(h,bx(.11,.022,.02),dk,s*.1,.46,.245));
- c.lp=X(h,new THREE.TorusGeometry(.065,.014,6,12,Math.PI),lip,0,.19,.243);c.mh=X(h,sp(1,10,8),mth,0,.19,.24,.05,.001,.02);c.tt=X(h,bx(.07,.012,.01),wh,0,.205,.25);
+ c.ir=[];c.ey=[-1,1].map(s=>{const e=G(h,s*.105,.37,.236);X(e,sp(1,10,8),wh,0,0,0,.065,.07,.05);const ig=G(e,0,0,.045);X(ig,sp(1,8,6),ir,0,0,0,.04,.045,.02);X(ig,sp(1,6,4),dk,0,0,.012,.022,.025,.01);X(ig,sp(1,6,4),wh,.012,.016,.026,.009,.009,.006);c.ir.push(ig);return e});
+ c.bw=[-1,1].map(s=>X(h,bx(.13,.03,.02),dk,s*.105,.47,.245));
+ c.lp=X(h,new THREE.TorusGeometry(.075,.016,6,12,Math.PI),lip,0,.19,.243);c.mh=X(h,sp(1,10,8),mth,0,.19,.24,.05,.001,.02);c.tt=X(h,bx(.09,.014,.01),wh,0,.205,.25);
  c.ts=[0,1,2,3].map(i=>X(h,sp(1,6,4),tr,(i<2?-1:1)*.1,.3,.255,.022,.03,.022));c.ts.forEach(t=>t.visible=false);
  c.A=[-1,1].map(s=>{const a=G(T,s*.47,.98,0);X(a,lt([[.075,-.56],[.095,-.3],[.1,-.12],[.085,0]]),m.shirt,0,0,0);const e=G(a,0,-.55,0);X(e,sp(.08),m.shirt,0,0,0);
   const la=X(e,lt([[.05,-.5],[.06,-.35],[.08,-.1],[.075,0]]),m.shirt,0,0,0);return{a,e,la,f:hand(e,s)}});
  c.Lg=[-1,1].map(s=>{const hp=G(b,s*.2,0,0);X(hp,lt([[.115,-.85],[.16,-.45],[.18,-.15],[.15,0]]),m.pants,0,0,0);const k=G(hp,0,-.85,0);X(k,sp(.12),m.pants,0,0,0);
-  const ll=X(k,lt([[.065,-.78],[.1,-.45],[.12,-.15],[.115,0]]),m.pants,0,0,0);const ft=G(k,0,-.78,0);X(ft,bx(.17,.1,.3),m.shoe,0,-.04,.07);X(ft,sp(.085),m.shoe,0,-.045,.2,1,.8,1);return{h:hp,k,ll}});
+  const ll=X(k,lt([[.065,-.78],[.1,-.45],[.12,-.15],[.115,0]]),m.pants,0,0,0);const ft=G(k,0,-.78,0);ft.scale.set(1.2,1.2,1.25);X(ft,bx(.17,.1,.3),m.shoe,0,-.04,.07);X(ft,sp(.085),m.shoe,0,-.045,.2,1,.8,1);return{h:hp,k,ll}});
  c.face=X(h,new THREE.CircleGeometry(1,24),new THREE.MeshBasicMaterial({transparent:true,side:2}),0,.33,.283,.27,.34,1);c.face.visible=false;
  c.spr=X(g,new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({transparent:true,side:2}),0,1.8,0);c.spr.visible=false;c.spr.userData={w:3.6,h:3.6};
- c.ft=[...c.ey,...c.bw,...c.nz,c.lp,c.mh,c.tt];sty(c);return c}
+ c.ft=[...c.ey,...c.bw,...c.nz,...c.ck,c.lp,c.mh,c.tt];sty(c);return c}
 function sty(c){for(const k in c.col)c.m[k].color.set(c.col[k]);const f=c.face.visible,hs=c.hair;
  c.hr.visible=hs!='bald'&&!f;c.br.visible=hs=='cap'&&!f;c.hl.visible=hs=='long'&&!f;
- if(hs=='cap'){c.hr.scale.set(.3,.38,.33);c.hr.rotation.x=-.35}else{c.hr.scale.set(.285,.36,.31);c.hr.rotation.x=-.45}
+ if(hs=='cap'){c.hr.scale.set(.32,.41,.35);c.hr.rotation.x=-.35}else{c.hr.scale.set(.3,.385,.33);c.hr.rotation.x=-.45}
  c.A.forEach(a=>a.la.material=c.slv=='long'?c.m.shirt:c.m.skin);c.Lg.forEach(l=>l.ll.material=c.pnt=='long'?c.m.pants:c.m.skin);c.g.scale.setScalar(c.s)}
 function add(o){const c=mk(o);S.add(c.g);chars.push(c);sel=c;ui();if(pn=='char')foc(c);return c}
 function skin(c,k,f){const u=URL.createObjectURL(f),ap=(t,r)=>{
@@ -147,10 +147,10 @@ function anim(c,t,dt){
  LA.f.forEach(g=>g.rotation.x=-p.fL*1.4);RA.f.forEach(g=>g.rotation.x=-p.fR*1.4);
  c.tors.rotation.set(p.tx,p.ty,p.tz);c.hd.rotation.set(p.hx,p.hy,p.hz);
  c.ey.forEach(e=>e.scale.y=mx(.08,p.es));c.ir.forEach(r=>r.position.set(p.gx*.018,p.gy*.012,.045));
- c.bw.forEach((w,i)=>{w.rotation.z=(i?-1:1)*p.bz;w.position.y=.46+p.br});
+ c.bw.forEach((w,i)=>{w.rotation.z=(i?-1:1)*p.bz;w.position.y=.47+p.br});
  c.lp.scale.y=mx(.001,ab(p.mk));c.lp.rotation.z=p.mk>0?Math.PI:0;
  c.mh.scale.set(.04+ab(p.mk)*.012,mx(.001,p.mo*.05),.02);c.mh.position.y=.19-p.mo*.02;c.mh.visible=p.mo>.04&&!fv;c.tt.visible=p.mo>.25&&!fv;
- c.ts.forEach((m,i)=>{const on=p.tear>.5&&!fv;m.visible=on;if(on){const ph=(t*.9+i*.43)%1;m.position.set((i<2?-1:1)*(.1+ph*.01),.34-ph*.34,.255-ph*.04)}});
+ c.ts.forEach((m,i)=>{const on=p.tear>.5&&!fv;m.visible=on;if(on){const ph=(t*.9+i*.43)%1;m.position.set((i<2?-1:1)*(.11+ph*.01),.34-ph*.34,.255-ph*.04)}});
  c.g.rotation.y=c.ry;
  if(c.spr.visible){const w=c.spr.userData,d=a=='sit'?-.45:mx(p.by-1.72,-.5),sc=1+(tk?ab(sn(t*14))*.04:0);
   c.spr.position.y=w.h/2+d;c.spr.rotation.set(0,view.yaw-c.ry,a=='walk'||a=='run'?sn(u*8)*.08:a=='wave'?sn(u*10)*.1:a=='sad'||a=='cry'?.2:a=='laugh'?sn(u*16)*.06:0);
@@ -192,7 +192,7 @@ $('fz').oninput=e=>{const v=+e.target.value;if(bgk=='fixed'){fx.z=v;fxa()}else{C
 const ACTS=[['stand','🧍 দাঁড়াও'],['walk','🚶 হাঁটো'],['run','🏃 দৌড়াও'],['sit','🪑 বসো'],['jump','🦘 লাফ'],['dance','💃 নাচো'],['wave','👋 হাত নাড়ো'],['clap','👏 হাততালি'],['happy','🙂 খুশি'],['laugh','😂 হাসি'],['cry','😭 কান্না'],['sad','😞 দুঃখ'],['angry','😡 রাগ'],['surprise','😲 অবাক'],['scared','😨 ভয়'],['think','🤔 ভাবা']];
 ACTS.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{if(sel)sel.act=k};$('acts').append(b)});
 [['সামনে',0],['ডানে',1.57],['পিছনে',3.14],['বামে',-1.57]].forEach(([n,y])=>{const b=document.createElement('button');b.className='sm';b.textContent=n;b.onclick=()=>view.yaw=y;$('views').append(b)});
-function foc(c){view.tx=c.g.position.x;view.tz=c.g.position.z;view.ty=1.8*c.s;view.d=8*c.s+3}
+function foc(c){view.tx=c.g.position.x;view.tz=c.g.position.z;view.ty=1.9*c.s;view.d=8*c.s+3}
 $('spin').onclick=e=>{auto=!auto;e.currentTarget.className='ib'+(auto?' on':'')};
 $('fo').onclick=()=>sel&&foc(sel);$('tl').onclick=()=>sel&&(sel.ry-=.785);$('tr').onclick=()=>sel&&(sel.ry+=.785);
 function ui(){const e=$('chips');e.innerHTML='';chars.forEach(c=>{const b=document.createElement('button');b.textContent=(c.on?'● ':'○ ')+c.name;b.className=c===sel?'on':'';b.onclick=()=>{sel=c;tab='clo';lay()};e.append(b)});
@@ -204,7 +204,7 @@ $('addc').onclick=()=>{add({});tab='clo';lay()};
 $('del').onclick=()=>{if(!sel)return;S.remove(sel.g);chars=chars.filter(c=>c!==sel);sel=chars[chars.length-1]||null;lay()};
 function lay(){$('lp').className=pn=='bg'?'o':'';$('rp').className=pn=='char'?'o':'';$('bgs').style.display=pn=='bg'?'block':'none';
  ['list','clo','rx','proj'].forEach(k=>$('t_'+k).hidden=k!=tab);document.querySelectorAll('#rtabs [data-t]').forEach(b=>b.className=b.dataset.t==tab?'on':'');
- if(pn=='char'&&sel)foc(sel);else if(!pn){view.tx=0;view.ty=1.8;view.tz=0;view.d=12}if(pn=='bg')bgList();ui()}
+ if(pn=='char'&&sel)foc(sel);else if(!pn){view.tx=0;view.ty=1.9;view.tz=0;view.d=12}if(pn=='bg')bgList();ui()}
 function openP(k,t){if(mr&&mr.state=='recording')return;if(pn==k&&(k=='bg'||tab==t))pn=null;else{pn=k;if(t)tab=t}lay()}
 $('m_char').onclick=()=>openP('char','list');$('m_bg').onclick=()=>openP('bg');$('m_rx').onclick=()=>openP('char','rx');$('m_proj').onclick=()=>openP('char','proj');
 document.querySelectorAll('#rtabs [data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;lay()});
